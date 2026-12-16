@@ -19,8 +19,7 @@ dovecot.conf · conf.d · passdb / userdb · SQL / LDAP · auth · TLS · listen
 
 ---
 
-> ⚠️ **AUTHORISED SECURITY TESTING USE ONLY.** Audit only mail servers you own or
-> are explicitly permitted to assess.
+> ⚠️ **AUTHORISED USE ONLY** — Audit only mail servers you own or are explicitly permitted to assess. Unauthorised use is illegal.
 
 ## 📌 Overview
 
@@ -60,6 +59,12 @@ subsystem, and never leaks the password hashes it inspects.
 - **Exports** — TXT / Markdown / JSON / CSV / SARIF, `--fail-on` CI gate
 - **Hardened templates** (`--template`), rule catalogue, **self-test** (`--demo`)
 - Interactive menu-driven TUI and a full non-interactive CLI
+
+## ⚙️ Requirements
+
+- **Linux**
+- Prebuilt binary: nothing else needed
+- From source: Python 3.8+, standard library only
 
 ## 📥 Install
 

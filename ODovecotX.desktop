@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=ODovecotX
+GenericName=Dovecot IMAP / POP3 Config Auditor
+Comment=Dovecot IMAP/POP3 configuration auditor — auth & mechanisms, passdb/userdb, SQL/LDAP, TLS, listeners, services, Sieve, perms; CWE/ATT&CK, A–F grade & SARIF
+Exec=x-terminal-emulator -e bash -c "ODovecotX; echo; read -n1 -r -p 'Press any key to close...'"
+Icon=/usr/share/icons/Owl.png
+Terminal=false
+Categories=OScan;
+Keywords=ODovecotX;owlsec;dovecot;imap;pop3;mail;passdb;tls;sieve;audit;
+StartupNotify=true

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# ODovecotX runtime config / output (written under ~/ODovecotX)
+/ODovecotX/
+
+# compiled binary
+ODovecotX
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store

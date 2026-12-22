@@ -8,7 +8,7 @@ version = "1.0"
 description = "Dovecot IMAP/POP3 configuration auditor — a parser resolves dovecot.conf and conf.d, then checks authentication & mechanisms, passdb/userdb (passwd-file hash strength), SQL/LDAP backends, SSL/TLS, listeners & exposure, services/process isolation, mail storage, Sieve, version hygiene and permissions with CWE/ATT&CK, A–F grade and SARIF export"
 readme = "README.md"
 requires-python = ">=3.8"
-license = { text = "GPL-3.0" }
+license = { text = "GPL-3.0-only" }
 authors = [{ name = "khaled.s.haddad" }]
 keywords = ["dovecot", "imap", "pop3", "mail", "passdb", "tls", "sieve", "audit", "owlsec"]
 classifiers = [

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .interactive_modules import module_compare
 import sys
 import time
 
@@ -22,6 +23,7 @@ _MENU_ITEMS = [("1",  C.GREEN,   "Audit Config Dir",     "/etc/dovecot (includes
     ("R",  C.MAGENTA, "Rule Catalogue",       "IDs, severity, CWE, ATT&CK"),
     ("E",  C.MAGENTA, "Explain Rule",         "details & remediation for one rule"),
     ("D",  C.BLUE,    "Self-Test Demo",       "weak vs hardened sets"),
+    ("C",  C.CYAN,    "Compare Reports",      "what is new, what was resolved"),
     ("S",  C.YELLOW,  "Settings",             "thresholds, filters, masking ..."),
     ("A",  C.YELLOW,  "About",                "version & scoring model"),
     ("X",  C.RED,     "Exit",                 "")]
@@ -29,7 +31,7 @@ _MENU_ITEMS = [("1",  C.GREEN,   "Audit Config Dir",     "/etc/dovecot (includes
 _DISPATCH = {"1": lambda: module_audit_path("dir"), "2": lambda: module_audit_path("file"),
     "3": lambda: module_audit_path("export"), "4": module_audit_root,
     "5": module_hardening_template, "R": module_rules,
-    "E": module_explain, "D": module_demo, "S": module_settings, "A": module_about}
+    "E": module_explain, "D": module_demo, "C": module_compare, "S": module_settings, "A": module_about}
 
 def main_menu() -> None:
     while True:

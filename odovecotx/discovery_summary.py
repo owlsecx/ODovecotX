@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_is_dir, path_is_file
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -37,9 +38,9 @@ _CANDIDATES: Tuple[str, ...] = ("etc/dovecot", "usr/local/etc/dovecot", "opt/dov
 
 def discover(root: Path, limit: Optional[int] = None) -> List[Path]:
     """Well-known Dovecot config dirs plus `doveconf -n` exports in common admin dirs (read-only)."""
-    found = [root / c for c in _CANDIDATES if (root / c / "dovecot.conf").is_file()]
+    found = [root / c for c in _CANDIDATES if path_is_file(root / c / "dovecot.conf")]
     for sub in ("", "root", "srv", "var/backups", "etc/dovecot"):
         base = root / sub
-        if base.is_dir():
-            found += sorted(p for p in base.glob("doveconf*") if p.is_file() and p.suffix in (".txt", ".conf", ".out"))
+        if path_is_dir(base):
+            found += sorted(p for p in base.glob("doveconf*") if path_is_file(p) and p.suffix in (".txt", ".conf", ".out"))
     return found[: limit or int(CONFIG.get("max_files", 400))]

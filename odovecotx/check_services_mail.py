@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_is_dir
 from typing import List
 import re
 import stat
@@ -98,7 +99,7 @@ def check_mail(d: Doc) -> FL:
                                      "mail_index_path", "mail_control_path"}):
         for base in mail_dirs(v):
             rp = d.real(base, sec)
-            if rp.is_dir() and CONFIG.get("check_perms", True) and is_world_writable(rp):
+            if path_is_dir(rp) and CONFIG.get("check_perms", True) and is_world_writable(rp):
                 m = file_mode(rp) or 0
                 sticky = bool(m & stat.S_ISVTX)
                 out.append(F("ODX-103", d, sec, k, k + " base " + base + " mode " + mode_str(rp) +

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "odovecotx"
-version = "1.0"
+version = "2.0.0"
 description = "Dovecot IMAP/POP3 configuration auditor — a parser resolves dovecot.conf and conf.d, then checks authentication & mechanisms, passdb/userdb (passwd-file hash strength), SQL/LDAP backends, SSL/TLS, listeners & exposure, services/process isolation, mail storage, Sieve, version hygiene and permissions with CWE/ATT&CK, A–F grade and SARIF export"
 readme = "README.md"
 requires-python = ">=3.8"

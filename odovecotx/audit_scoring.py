@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_is_dir
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 import time
@@ -127,7 +128,7 @@ def audit_targets(targets: List[Path], ctx: Ctx, passwd: Optional[List[Path]] = 
     """Each target (dovecot dir, dovecot.conf, doveconf export, fragment or ext file) → one report."""
     reports: List[Dict[str, Any]] = []
     for p in targets:
-        disp = ctx.display(p) + ("/" if p.is_dir() else "")
+        disp = ctx.display(p) + ("/" if path_is_dir(p) else "")
         reports.append(audit_doc(Doc([p], ctx, disp).load()))
     for pf in passwd or []:
         d = Doc([], ctx, ctx.display(pf))

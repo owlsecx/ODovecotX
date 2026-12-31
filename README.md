@@ -4,22 +4,23 @@
 dovecot.conf · conf.d · passdb / userdb · SQL / LDAP · auth · TLS · listeners · services · Sieve</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000" alt="Platform Linux"/>
-  <img src="https://img.shields.io/badge/Category-OScan-0a0a0a?style=flat-square&labelColor=b30000" alt="Category OScan"/>
-  <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000" alt="License GPL-3.0-only"/>
-  <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000" alt="Python 3.8+"/>
+  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Category-OScan-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000"/>
   <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000" alt="OwlSec Toolkit"/>
-  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 1.0"/>
+  <img src="https://img.shields.io/badge/Version-2.0.0-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
 <p align="center">
-  <a href="https://github.com/owlsecx/ODovecotX/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://github.com/owlsecx/ODovecotX/releases/tag/v2.0.0"><b>⬇️ Download v2.0.0</b></a> ·
   <a href="https://owlsec.org"><b>owlsec.org</b></a>
 </p>
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY** — Audit only mail servers you own or are explicitly permitted to assess. Unauthorised use is illegal.
+> ⚠️ **AUTHORISED SECURITY TESTING USE ONLY.** Audit only mail servers you own or
+> are explicitly permitted to assess.
 
 ## 📌 Overview
 
@@ -33,7 +34,7 @@ strength — hashes are never printed), SQL / LDAP backend ext files, SSL/TLS
 (protocols, ciphers, DH params), listeners & network exposure, services /
 process isolation, mail storage & privileges, Sieve / Pigeonhole, version
 hygiene, doveadm and file permissions. Findings map to a CWE and a MITRE ATT&CK
-technique, are scored into an A–F grade, and export as TXT / Markdown / JSON /
+technique, are scored into an A–F grade, and export as HTML / TXT / Markdown / JSON /
 CSV / SARIF.
 
 ## 💭 Why I built this
@@ -56,15 +57,18 @@ subsystem, and never leaks the password hashes it inspects.
 - **Version hygiene**, doveadm, file **permissions**
 - **Framework mapping** — CWE + MITRE ATT&CK, A–F grade
 - `--root`-aware discovery
-- **Exports** — TXT / Markdown / JSON / CSV / SARIF, `--fail-on` CI gate
+- **Exports** — HTML / TXT / Markdown / JSON / CSV / SARIF, `--fail-on` CI gate
 - **Hardened templates** (`--template`), rule catalogue, **self-test** (`--demo`)
 - Interactive menu-driven TUI and a full non-interactive CLI
+- **Accepted findings** — a JSON list with reason and end date keeps known exceptions out of the score
+- **Comparison** — what is new and what was resolved since an earlier report
+- **No false A** — a file without any Dovecot setting is refused instead of graded
 
 ## ⚙️ Requirements
 
-- **Linux**
-- Prebuilt binary: nothing else needed
-- From source: Python 3.8+, standard library only
+- **OS:** Linux (Debian / Owl OS / Ubuntu / Kali / Arch)
+- **Python:** 3.8+
+- **Dependencies:** Python standard library only (no external pip packages required)
 
 ## 📥 Install
 
@@ -80,12 +84,30 @@ pip install .          # installs the `ODovecotX` command
 ```bash
 ODovecotX                                        # interactive menu
 ODovecotX --demo                                 # insecure sample config
-ODovecotX --conf /etc/dovecot/dovecot.conf       # audit a config
+ODovecotX /etc/dovecot/dovecot.conf              # audit a config
 ODovecotX --passwd /etc/dovecot/users            # audit a passwd-file
 ODovecotX --root ./rootfs --scan                 # audit an extracted tree
-ODovecotX --conf dovecot.conf --format sarif -o out.sarif --fail-on high
+ODovecotX dovecot.conf --format sarif -o out.sarif --fail-on high
 ODovecotX --template | --explain ODX-001 | --list-rules | --version
+ODovecotX --root ./image -o report.html            # the file name decides the format
+ODovecotX --root ./image --accept accepted.json    # known exceptions, see below
+ODovecotX --root ./image --baseline old.json       # new and resolved findings
+ODovecotX --compare old.json new.json -o diff.html # two saved reports
 ```
+
+Exit codes: `0` done, `1` error or a file that is not a Dovecot configuration, `2` the
+`--fail-on` level was reached (with a comparison: by a new finding), `3` the self-test failed.
+
+### Accepted findings
+
+```json
+[
+  {"rule": "ODX-054", "where": "*", "reason": "decided by the team", "expires": "2027-06-30"}
+]
+```
+
+`where` is compared with the file, `file:line`, the target and the evidence of a finding and may
+use `*` and `?`; `expires` is optional. Accepted findings leave the score but stay listed.
 
 ## 🗂️ Project layout
 
@@ -95,21 +117,29 @@ A Python package (`odovecotx/`): `identity_constants`, `colour_design_system`,
 modules (`check_auth`, `check_passdb`, `check_backends`, `check_tls`,
 `check_listeners`, `check_services_mail`, `check_sieve_misc`),
 `discovery_summary`, `audit_scoring`, `rendering`, `exports`, `save_clipboard`,
-`hardened_templates`, `demo_selftest`, `interactive_modules`, `main_menu`,
+`hardened_templates`, `demo_selftest`, `interactive_modules`, `accepted`, `compare`, `html_report`, `htmlkit`, `interrupt`, `presence`, `recognise`, `main_menu`,
 `cli_non_interactive_mode` and `entry_point`.
+
+---
 
 ## 🤝 Feedback and security
 
 Report suspected vulnerabilities privately to **team@owlsec.org**. See the [security policy](https://github.com/owlsecx/owl-os/blob/main/SECURITY.md).
 
-For non-security bugs and suggestions, [open an issue](https://github.com/owlsecx/ODovecotX/issues).
+For non-security bugs and suggestions, [open an issue](https://github.com/owlsecx/ODovecotX/issues). Pull requests are welcome.
 
-See [TRUST.md](https://github.com/owlsecx/owl-os/blob/main/TRUST.md) for release verification and licensing information.
+---
 
 ## 📦 Part of OwlSec Toolkit
 
 This tool is part of the [OwlSec collection](https://github.com/owlsecx/owl-os#tools) of 313 open-source tools. [Owl OS 1.0 Security Core](https://owlsec.org) includes 275+ original tools and 100+ industry-standard tools.
 
+🔗 [owlsec.org](https://owlsec.org)
+
+---
+
 ## ©️ License
 
-© 2026 Khaled.s.Haddad / Owlsec LLC — [GNU General Public License v3.0 only](LICENSE) (SPDX: `GPL-3.0-only`).
+© 2026 Khaled.s.Haddad / Owlsec LLC
+
+Released under the [GNU General Public License v3.0 only](LICENSE) (SPDX: `GPL-3.0-only`).

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_is_dir, path_is_file
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 import glob
@@ -145,7 +146,7 @@ class Doc:
     # ── loading ──────────────────────────────────────────────
     def load(self) -> "Doc":
         for p in self.inputs:
-            if p.is_dir():
+            if path_is_dir(p):
                 self._load_dir(p)
             else:
                 kind = classify_file(p)
@@ -161,17 +162,17 @@ class Doc:
 
     def _load_dir(self, d: Path) -> None:
         main = d / "dovecot.conf"
-        if main.is_file():
+        if path_is_file(main):
             self.complete = True
             self.load_file(main, self.root, 0)
         else:
-            frags = sorted(d.glob("*.conf")) + sorted((d / "conf.d").glob("*.conf")) if (d / "conf.d").is_dir() \
+            frags = sorted(d.glob("*.conf")) + sorted((d / "conf.d").glob("*.conf")) if path_is_dir(d / "conf.d") \
                 else sorted(d.glob("*.conf"))
             for f in frags[: int(CONFIG.get("max_files", 400))]:
                 self.load_file(f, self.root, 0)
         loaded = {str(p.resolve()) for p in self.files.values()}
         for sub in (d, d / "conf.d"):
-            if not sub.is_dir():
+            if not path_is_dir(sub):
                 continue
             for f in sorted(sub.glob("*.conf.ext")):
                 k = classify_file(f)
@@ -291,7 +292,7 @@ class Doc:
             for m in matches[: int(CONFIG.get("max_files", 400))]:
                 self.load_file(Path(m), sec, depth + 1)
             return
-        if target.is_file():
+        if path_is_file(target):
             self.load_file(target, sec, depth + 1)
         elif directive == "!include":
             self.missing_includes.append((pat, disp, lno))

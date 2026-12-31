@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_is_dir
 from typing import List, Tuple
 import difflib
 import re
@@ -57,7 +58,7 @@ def check_sieve(d: Doc) -> FL:
             out.append(F("ODX-112", d, sec, k, k + " = " + v + " (system binary directory)"))
             continue
         rp = d.real(p, sec)
-        if rp.is_dir() and CONFIG.get("check_perms", True) and (is_world_writable(rp) or is_group_writable(rp)):
+        if path_is_dir(rp) and CONFIG.get("check_perms", True) and (is_world_writable(rp) or is_group_writable(rp)):
             out.append(F("ODX-112", d, sec, k, k + " = " + v + " mode " + mode_str(rp),
                          severity="high" if is_world_writable(rp) else "medium"))
     if "sieve_max_redirects" in ps:

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_exists, path_is_file
 from typing import List
 import re
 
@@ -94,7 +95,7 @@ def check_tls(d: Doc) -> FL:
                 pass
             else:
                 rp = d.real(path, d.root)
-                if not rp.is_file():
+                if not path_is_file(rp):
                     if d.local_files():
                         out.append(F("ODX-058", d, d.root, dk, dk + " → " + path + " not found"))
                 else:
@@ -114,7 +115,7 @@ def check_tls(d: Doc) -> FL:
         if not path or path.startswith("$") or "%" in path:
             continue
         rp = d.real(path, sec)
-        if not rp.exists():
+        if not path_exists(rp):
             if d.local_files():
                 out.append(F("ODX-058", d, sec, k, k + " → " + path + " not found"))
             continue

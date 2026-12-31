@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_is_file
 from pathlib import Path
 from typing import Dict, List, Set, Tuple
 import glob
@@ -109,7 +110,7 @@ def check_passdb(d: Doc) -> FL:
                                  (info_["path"] or "(no path)") + (" — no file matches template" if templ else "")))
                 for p in paths:
                     key = str(p) + "|" + kind
-                    if not p.is_file():
+                    if not path_is_file(p):
                         if d.local_files():
                             out.append(F("ODX-028", d, sec, "args" if sec.has("args") else "",
                                          kind + " passwd-file " + d.ctx.display(p) + " not found"))
@@ -131,7 +132,7 @@ def check_passdb(d: Doc) -> FL:
                     if tag in seen:
                         continue
                     seen.add(tag)
-                    if rp.is_file():
+                    if path_is_file(rp):
                         d.ext_files.append((drv, rp, d.ctx.display(rp)))
                     elif d.local_files():
                         out.append(F("ODX-028", d, sec, "args", kind + " " + drv + " args " + path + " not found"))

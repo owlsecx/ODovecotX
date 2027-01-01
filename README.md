@@ -19,7 +19,7 @@ dovecot.conf · conf.d · passdb / userdb · SQL / LDAP · auth · TLS · listen
 
 ---
 
-> ⚠️ **AUTHORISED SECURITY TESTING USE ONLY.** Audit only mail servers you own or
+> ⚠️ **AUTHORISED USE ONLY** Audit only mail servers you own or
 > are explicitly permitted to assess.
 
 ## 📌 Overview
